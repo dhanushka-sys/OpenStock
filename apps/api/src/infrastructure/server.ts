@@ -1,10 +1,18 @@
 import Fastify, { FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
 import sensible from '@fastify/sensible';
+import { createDatabaseClient, Database } from '@openstock/database';
 import { AppError, ErrorCode } from '@openstock/shared';
-import { Config } from './config.js';
+import { Config } from './config';
+import { registerAuthRoutes } from '../core/auth/routes';
+import { registerOrganizationRoutes } from '../core/organization/routes';
 
-export async function buildServer(config: Config): Promise<FastifyInstance> {
+export interface ServerOptions {
+  config: Config;
+  db?: Database;
+}
+
+export async function buildServer(config: Config, customDb?: Database): Promise<FastifyInstance> {
   const app = Fastify({
     logger:
       config.NODE_ENV === 'test'
@@ -24,6 +32,9 @@ export async function buildServer(config: Config): Promise<FastifyInstance> {
                 : undefined,
           },
   });
+
+  // Database initialization
+  const db = customDb || createDatabaseClient({ connectionString: config.DATABASE_URL }).db;
 
   // Plugins
   await app.register(cors, {
@@ -83,6 +94,10 @@ export async function buildServer(config: Config): Promise<FastifyInstance> {
       timestamp: new Date().toISOString(),
     };
   });
+
+  // Register Core platform routes
+  registerAuthRoutes(app, db, config);
+  registerOrganizationRoutes(app, db, config);
 
   return app;
 }
