@@ -17,7 +17,7 @@
     "lint": "eslint . --ext .ts",
     "format": "prettier --write \"**/*.{ts,js,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,js,json,md}\"",
-    "typecheck": "npm run --workspaces --if-present typecheck"
+    "typecheck": "tsc --build"
   },
   "devDependencies": {
     "@types/node": "^22.13.9",
