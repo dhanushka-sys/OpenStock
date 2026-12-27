@@ -34,7 +34,7 @@ OpenStock is engineered to avoid the pitfalls of both premature microservices an
 - **Multi-Tenant by Default:** Every operation is scoped to an authenticated organization context server-side.
 - **Pure Business Logic:** Domain and application layers remain free of HTTP or database driver coupling.
 
-For the full architectural constitution, read [AGENTS.md](file:///c:/Users/Dhanushka%20Maduranga/Documents/GitHub/OpenStock/AGENTS.md).
+For the full architectural constitution, read [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -72,8 +72,8 @@ openstock/
 
 ## 🛠️ Contributing
 
-Please review [CONTRIBUTING.md](file:///c:/Users/Dhanushka%20Maduranga/Documents/GitHub/OpenStock/CONTRIBUTING.md) and [SECURITY.md](file:///c:/Users/Dhanushka%20Maduranga/Documents/GitHub/OpenStock/SECURITY.md) before submitting pull requests.
+Please review [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before submitting pull requests.
 
 ## 📄 License
 
-OpenStock is licensed under the [MIT License](file:///c:/Users/Dhanushka%20Maduranga/Documents/GitHub/OpenStock/LICENSE).
+OpenStock is licensed under the [MIT License](LICENSE).
