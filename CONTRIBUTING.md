@@ -8,7 +8,7 @@ Thank you for contributing to OpenStock! We hold our architecture to high standa
 
 Before writing code:
 
-1. **Read [AGENTS.md](file:///c:/Users/Dhanushka%20Maduranga/Documents/GitHub/OpenStock/AGENTS.md):** The 18 Primary Principles are binding.
+1. **Read [AGENTS.md](AGENTS.md):** The 18 Primary Principles are binding.
 2. **Respect Module Boundaries:** Never import another module's internal classes or database repositories directly. Always interact through public interfaces exported via `index.ts`.
 3. **No Business Logic in Routes:** Presentation routes only parse and validate requests; domain and application layers execute business rules.
 
